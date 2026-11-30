@@ -1,0 +1,9 @@
+git init
+printf "node_modules\ndist\nout\n" > .gitignore
+git add .
+git commit -m "Revolution Browser 0.5.0"
+git branch -M main
+git remote add origin https://github.com/Revolution-Browser/revolution-browser.git
+git push -u origin main
+git tag v0.5.0
+git push --tags
