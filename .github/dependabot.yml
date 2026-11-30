@@ -1,0 +1,7 @@
+# Houdt Electron (Chromium-beveiligingsfixes) en andere pakketten actueel
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly

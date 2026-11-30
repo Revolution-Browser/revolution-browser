@@ -1,0 +1,28 @@
+name: Release
+# Bouwt Windows/macOS/Linux en zet ze als GitHub Release neer.
+# Starten: git tag v0.5.1 && git push --tags
+on:
+  push:
+    tags: ['v*']
+
+jobs:
+  release:
+    strategy:
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci || npm install
+      - run: npm run release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # macOS: zonder ondertekening werkt auto-update niet (zie README)
+          # CSC_LINK: ${{ secrets.MAC_CERT_P12_BASE64 }}
+          # CSC_KEY_PASSWORD: ${{ secrets.MAC_CERT_PASSWORD }}
+          # WIN_CSC_LINK / WIN_CSC_KEY_PASSWORD voor Windows-ondertekening

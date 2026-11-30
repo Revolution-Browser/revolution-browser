@@ -1,0 +1,60 @@
+{
+  "name": "revolution-browser",
+  "version": "0.5.0",
+  "description": "Revolution Browser — Strakke browser met Firefox + Opera-look, bladwijzers en licht/donker-thema",
+  "main": "main.js",
+  "license": "GPL-3.0-only",
+  "scripts": {
+    "build:preload": "esbuild preload.js --bundle --platform=node --format=cjs --external:electron --outfile=dist/preload.js",
+    "start": "npm run build:preload && electron .",
+    "dist": "npm run build:preload && electron-builder",
+    "release": "npm run build:preload && electron-builder --publish always"
+  },
+  "devDependencies": {
+    "electron": "^40.0.0",
+    "electron-builder": "^26.0.0",
+    "esbuild": "^0.25.0"
+  },
+  "build": {
+    "appId": "nl.local.revolutionbrowser",
+    "productName": "Revolution Browser",
+    "files": [
+      "main.js",
+      "updater.js",
+      "extensions.js",
+      "config.json",
+      "blocklist.txt",
+      "dist/**/*",
+      "ui/**/*"
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Network"
+    },
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "category": "public.app-category.productivity"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "JOUW-GITHUB-NAAM",
+        "repo": "revolution-browser"
+      }
+    ]
+  },
+  "dependencies": {
+    "electron-chrome-extensions": "^4.9.0",
+    "electron-chrome-web-store": "^0.13.0",
+    "electron-updater": "^6.3.0"
+  }
+}

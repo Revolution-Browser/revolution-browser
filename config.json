@@ -1,0 +1,14 @@
+{
+  "name": "Revolution Browser",
+  "searchUrl": "https://search.brave.com/search?q=%s",
+  "blockTrackers": true,
+  "httpsUpgrade": true,
+  "sendDoNotTrack": true,
+  "stripElectronFromUserAgent": true,
+  "webrtcPolicy": "default_public_interface_only",
+  "allowedPermissions": ["fullscreen", "clipboard-sanitized-write"],
+  "chromiumFlags": {
+    "disable-background-networking": true,
+    "disable-features": "Translate,MediaRouter,OptimizationHints,InterestFeedContentSuggestions"
+  }
+}

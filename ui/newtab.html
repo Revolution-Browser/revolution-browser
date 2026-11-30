@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <title>Nieuw tabblad — Revolution Browser</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    :root {
+      --bg: #18181b;
+      --surface: #232329;
+      --surface-hover: #2d2d35;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(255, 255, 255, 0.16);
+      --fg: #f4f4f5;
+      --muted: #a1a1aa;
+      --accent: #e11d48;
+      --focus-ring: rgba(225, 29, 72, 0.35);
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    body.light {
+      --bg: #f3f4f6;
+      --surface: #ffffff;
+      --surface-hover: #ffffff;
+      --border: rgba(0, 0, 0, 0.07);
+      --border-hover: rgba(0, 0, 0, 0.15);
+      --fg: #18181b;
+      --muted: #52525b;
+      --accent: #e11d48;
+      --focus-ring: rgba(225, 29, 72, 0.28);
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      overflow-y: auto;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 64px 24px 40px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 760px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Brand & Logo #10 */
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .brand svg {
+      width: 40px;
+      height: 40px;
+      color: var(--accent);
+    }
+
+    .brand-title {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    /* Centrale zoekbalk (Firefox / Opera stijl) */
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      max-width: 600px;
+      height: 48px;
+      padding: 0 18px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .search-box:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--focus-ring), var(--shadow);
+    }
+
+    .search-box svg {
+      width: 18px;
+      height: 18px;
+      color: var(--muted);
+      flex: none;
+    }
+
+    .search-box input {
+      flex: 1;
+      height: 100%;
+      border: 0;
+      background: transparent;
+      color: var(--fg);
+      font: inherit;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .search-box input::placeholder {
+      color: var(--muted);
+    }
+
+    /* Opera-achtige Speed Dial tegels */
+    .speed-dial-wrap {
+      width: 100%;
+      margin-top: 40px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding: 0 4px;
+    }
+
+    .section-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+
+    .shortcuts {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+      gap: 14px;
+    }
+
+    .tile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 18px 12px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--fg);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .tile:hover {
+      transform: translateY(-2px);
+      background: var(--surface-hover);
+      border-color: var(--border-hover);
+      box-shadow: var(--shadow);
+    }
+
+    .tile-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 16px;
+      background: rgba(225, 29, 72, 0.12);
+      color: var(--accent);
+      overflow: hidden;
+    }
+
+    .tile-icon img {
+      width: 22px;
+      height: 22px;
+      object-fit: contain;
+    }
+
+    .tile-title {
+      width: 100%;
+      text-align: center;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="brand">
+      <!-- Logo #10 -->
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M5 7L16 26L27 7H17.5L13.5 14" stroke="currentColor" stroke-width="2.7" stroke-linecap="square" stroke-linejoin="miter"/>
+        <path d="M11 7L16 16L21 7" stroke="currentColor" stroke-width="2.7" stroke-linecap="square" stroke-linejoin="miter"/>
+      </svg>
+      <span class="brand-title">Revolution</span>
+    </div>
+
+    <form class="search-box" id="search-form">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+        <circle cx="9" cy="9" r="6"/>
+        <path d="M13.5 13.5L17.5 17.5"/>
+      </svg>
+      <input id="q" type="text" placeholder="Zoek op het web of typ een adres" autocomplete="off" autofocus>
+    </form>
+
+    <div class="speed-dial-wrap">
+      <div class="section-header">
+        <span class="section-title">Snelkoppelingen &amp; Bladwijzers</span>
+      </div>
+      <div class="shortcuts" id="shortcuts"></div>
+    </div>
+  </div>
+
+  <script>
+    function renderShortcuts(bookmarks) {
+      const container = document.getElementById('shortcuts');
+      container.replaceChildren();
+      const list = (bookmarks && bookmarks.length) ? bookmarks : [
+        { title: 'Brave Search', url: 'https://search.brave.com' },
+        { title: 'Wikipedia', url: 'https://nl.wikipedia.org' },
+        { title: 'GitHub', url: 'https://github.com' },
+        { title: 'YouTube', url: 'https://www.youtube.com' },
+        { title: 'NOS Nieuws', url: 'https://nos.nl' },
+      ];
+
+      for (const item of list) {
+        const a = document.createElement('a');
+        a.className = 'tile';
+        a.href = item.url;
+
+        const icon = document.createElement('span');
+        icon.className = 'tile-icon';
+        icon.textContent = (item.title || '?').trim().slice(0, 2).toUpperCase();
+
+        const title = document.createElement('span');
+        title.className = 'tile-title';
+        title.textContent = item.title;
+
+        a.append(icon, title);
+        container.appendChild(a);
+      }
+    }
+
+    window.applyThemeAndData = function(data) {
+      if (!data) return;
+      document.body.classList.toggle('light', data.theme === 'light');
+      if (Array.isArray(data.bookmarks)) {
+        renderShortcuts(data.bookmarks);
+      }
+    };
+
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const raw = params.get('data');
+      if (raw) {
+        window.applyThemeAndData(JSON.parse(raw));
+      } else {
+        renderShortcuts(null);
+      }
+    } catch {
+      renderShortcuts(null);
+    }
+
+    document.getElementById('search-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = document.getElementById('q').value.trim();
+      if (!val) return;
+      const looksLikeUrl = /^(https?:\/\/|localhost|([\w-]+\.)+[a-z]{2,})/i.test(val) && !/\s/.test(val);
+      if (looksLikeUrl) {
+        window.location.href = /^https?:\/\//i.test(val) ? val : 'https://' + val;
+      } else {
+        window.location.href = 'https://search.brave.com/search?q=' + encodeURIComponent(val);
+      }
+    });
+  </script>
+</body>
+</html>
