@@ -11,7 +11,7 @@
     "release": "npm run build:preload && electron-builder --publish always"
   },
   "devDependencies": {
-    "electron": "^40.0.0",
+    "electron": "^45.6.1",
     "electron-builder": "^26.0.0",
     "esbuild": "^0.25.0"
   },
